@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Send, Sparkles, Code2 } from 'lucide-react';
+import { Menu, X, Send, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#home' },
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { isDark, toggleTheme } = useTheme();
 
   // Monitor scroll for sticky blurred background & active section
   useEffect(() => {
@@ -34,9 +36,20 @@ export default function Navbar() {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close mobile menu on Escape
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
@@ -51,7 +64,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3.5 bg-[#0B0F19]/85 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20'
+          ? 'py-3.5 bg-[#FAF9F7]/90 dark:bg-[#0B0F19]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 shadow-lg shadow-slate-900/5 dark:shadow-black/20'
           : 'py-6 bg-transparent'
       }`}
     >
@@ -67,14 +80,14 @@ export default function Navbar() {
             <span className="font-black text-sm tracking-tighter">KM</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-xl font-bold tracking-tight text-white group-hover:text-[#FFA270] transition-colors">
+            <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors">
               Kundan <span className="text-[#FF641E]">Manjhi</span>
             </span>
           </div>
         </a>
 
         {/* Center Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 px-4 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-none">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.href.substring(1);
             return (
@@ -82,27 +95,38 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative isolate px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                   isActive
                     ? 'text-white font-semibold'
-                    : 'text-gray-300 hover:text-white hover:bg-white/5'
+                    : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-[#FF641E] rounded-full -z-10 shadow-sm shadow-[#FF641E]/50"
+                    className="absolute inset-0 bg-[#FF641E] rounded-full z-0 shadow-sm shadow-[#FF641E]/50"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
-                {item.label}
+                <span className="relative z-10">{item.label}</span>
               </a>
             );
           })}
         </nav>
 
-        {/* Right CTA Button */}
+        {/* Right Theme Toggle & CTA Button */}
         <div className="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-amber-300 hover:text-[#FF641E] dark:hover:text-amber-200 hover:border-[#FF641E]/50 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm shadow-slate-900/5 dark:shadow-none"
+          >
+            {isDark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
+          </button>
+
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
@@ -113,12 +137,25 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Hamburger Toggle Button */}
-        <div className="flex md:hidden">
+        {/* Mobile Theme Toggle & Hamburger Button */}
+        <div className="flex md:hidden items-center gap-2">
           <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="p-2.5 rounded-xl bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-amber-300 hover:text-[#FF641E] transition-colors"
+          >
+            {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-xl bg-white/10 border border-white/15 text-gray-200 hover:text-white"
-            aria-label="Toggle Navigation Menu"
+            className="p-2.5 rounded-xl bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-gray-200 hover:text-slate-900 dark:hover:text-white"
+            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -129,12 +166,14 @@ export default function Navbar() {
       {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-nav-menu"
+            aria-label="Mobile"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-[#0B0F19]/95 border-b border-white/10 backdrop-blur-2xl overflow-hidden"
+            className="md:hidden bg-[#FAF9F7]/95 dark:bg-[#0B0F19]/95 border-b border-slate-200 dark:border-white/10 backdrop-blur-2xl overflow-hidden"
           >
             <div className="px-6 py-6 flex flex-col gap-2">
               {NAV_ITEMS.map((item) => {
@@ -144,17 +183,18 @@ export default function Navbar() {
                     key={item.label}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
+                    aria-current={isActive ? 'location' : undefined}
                     className={`px-4 py-3 rounded-xl text-base font-medium transition-all ${
                       isActive
                         ? 'bg-[#FF641E] text-white font-semibold'
-                        : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                        : 'text-slate-700 dark:text-gray-300 hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {item.label}
                   </a>
                 );
               })}
-              <div className="pt-4 border-t border-white/10 mt-2">
+              <div className="pt-4 border-t border-slate-200 dark:border-white/10 mt-2">
                 <a
                   href="#contact"
                   onClick={(e) => handleNavClick(e, '#contact')}
@@ -165,7 +205,7 @@ export default function Navbar() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

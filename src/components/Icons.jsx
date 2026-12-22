@@ -36,3 +36,22 @@ export function LinkedinIcon({ className = "w-5 h-5", ...props }) {
     </svg>
   );
 }
+
+export function UpworkIcon({ className = "w-5 h-5", ...props }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M7 8.5c1.7-1.9 4.1-2.9 6.6-2.6 3.2.4 5.4 3.3 5 6.5-.4 3.2-3.3 5.4-6.5 5a6 6 0 0 1-4.6-3.1L5 18" />
+      <path d="M9.5 7.5 8 14l-2-5.5" />
+      <circle cx="13.8" cy="12" r="2.1" />
+    </svg>
+  );
+}

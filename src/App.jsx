@@ -1,4 +1,5 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,33 +11,43 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-gray-100 flex flex-col font-sans selection:bg-[#FF641E] selection:text-white">
-      {/* Sticky, Transparent-to-Blurred Navigation */}
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#FAF9F7] text-slate-900 dark:bg-[#0B0F19] dark:text-gray-100 flex flex-col font-sans selection:bg-[#FF641E] selection:text-white transition-colors duration-300">
+        {/* Skip link for keyboard navigation */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#FF641E] focus:text-white focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
-        {/* Full-screen Hero with Interactive Gaze-Tracking Character */}
-        <Hero />
+        {/* Sticky, Transparent-to-Blurred Navigation */}
+        <Navbar />
 
-        {/* About Me & Core Architecture Highlights */}
-        <About />
+        {/* Main Content Sections */}
+        <main id="main-content" className="flex-1">
+          {/* Full-screen Hero with Interactive Portrait */}
+          <Hero />
 
-        {/* Skills & Enterprise Capabilities */}
-        <Skills />
+          {/* About Me & Core Architecture Highlights */}
+          <About />
 
-        {/* Projects Grid with Interactive Modal Overviews */}
-        <Projects />
+          {/* Skills & Enterprise Capabilities */}
+          <Skills />
 
-        {/* Work Experience Vertical Timeline */}
-        <Experience />
+          {/* Projects Grid with Interactive Modal Overviews */}
+          <Projects />
 
-        {/* Contact & Connect Section */}
-        <Contact />
-      </main>
+          {/* Work Experience Vertical Timeline */}
+          <Experience />
 
-      {/* Footer */}
-      <Footer />
-    </div>
+          {/* Contact & Connect Section */}
+          <Contact />
+        </main>
+
+        {/* Footer */}
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

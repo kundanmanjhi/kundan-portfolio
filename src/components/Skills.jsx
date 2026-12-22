@@ -5,19 +5,16 @@ import {
   Cpu, 
   Globe, 
   Database, 
-  Cloud, 
   Terminal, 
   Layers, 
   Workflow, 
   Server, 
-  Box, 
   GitBranch, 
-  Radio, 
   Sparkles,
   Zap
 } from 'lucide-react';
 
-const CATEGORIES = ['All', 'Backend & Architecture', 'Frontend', 'Database & ORM', 'Cloud & DevOps'];
+const CATEGORIES = ['All', 'Backend & Architecture', 'Frontend', 'Database & ORM', 'DevOps & Tools'];
 
 const SKILLS = [
   {
@@ -30,31 +27,31 @@ const SKILLS = [
     badge: 'Core Language',
   },
   {
-    name: '.NET 8 / 10',
+    name: '.NET / .NET Core / MVC',
     category: 'Backend & Architecture',
     level: 'Expert',
     exp: '7+ Years',
-    desc: 'High-performance cross-platform enterprise runtimes, Minimal APIs, Native AOT, and LTS optimizations.',
+    desc: 'Cross-platform enterprise runtimes, ASP.NET Core middleware, Minimal APIs, MVC architectures, and Razor views.',
     icon: Cpu,
     badge: 'Framework',
   },
   {
-    name: 'ASP.NET Core',
-    category: 'Backend & Architecture',
+    name: 'Entity Framework Core',
+    category: 'Database & ORM',
     level: 'Expert',
     exp: '7+ Years',
-    desc: 'Building resilient web services, dependency injection, middleware pipelines, and identity auth systems.',
-    icon: Globe,
-    badge: 'Web Engine',
+    desc: 'Code-first migrations, fluent API modeling, change tracking tuning, and raw SQL query composition.',
+    icon: Workflow,
+    badge: 'ORM Master',
   },
   {
-    name: 'ASP.NET MVC',
-    category: 'Backend & Architecture',
-    level: 'Expert',
-    exp: '6+ Years',
-    desc: 'Enterprise MVC pattern architectures, Razor views, custom model binders, and validation filters.',
-    icon: Layers,
-    badge: 'Full Stack',
+    name: 'Dapper',
+    category: 'Database & ORM',
+    level: 'Advanced',
+    exp: 'Production Use',
+    desc: 'Lightweight micro-ORM for high-performance SQL mapping, parameterized queries, stored procedures, and multi-mapping.',
+    icon: Zap,
+    badge: 'Micro ORM',
   },
   {
     name: 'Web API',
@@ -66,22 +63,22 @@ const SKILLS = [
     badge: 'API Design',
   },
   {
-    name: 'React.js',
-    category: 'Frontend',
-    level: 'Advanced',
-    exp: '5+ Years',
-    desc: 'Interactive SPA development, custom hooks, context state management, Vite, and modern UI component systems.',
-    icon: Zap,
-    badge: 'Modern UI',
-  },
-  {
     name: 'Blazor',
     category: 'Frontend',
     level: 'Advanced',
-    exp: '4+ Years',
+    exp: '2 Years',
     desc: 'Full-stack .NET client-side and server-side web UI, Blazor WebAssembly, and C# event interoperability.',
     icon: Globe,
     badge: 'C# Frontend',
+  },
+  {
+    name: 'React.js',
+    category: 'Frontend',
+    level: 'Advanced',
+    exp: '2+ Years',
+    desc: 'Interactive SPA development, custom hooks, context state management, Vite, and modern UI component systems.',
+    icon: Zap,
+    badge: 'Modern UI',
   },
   {
     name: 'SQL Server',
@@ -96,73 +93,46 @@ const SKILLS = [
     name: 'PostgreSQL',
     category: 'Database & ORM',
     level: 'Advanced',
-    exp: '5+ Years',
+    exp: '1.5+ Years',
     desc: 'High-concurrency relational data storage, JSONB indexing, triggers, and cost-effective cloud deployments.',
     icon: Database,
     badge: 'Open Source DB',
   },
   {
-    name: 'Entity Framework Core',
-    category: 'Database & ORM',
-    level: 'Expert',
-    exp: '7+ Years',
-    desc: 'Code-first migrations, fluent API modeling, change tracking tuning, and raw SQL query composition.',
-    icon: Workflow,
-    badge: 'ORM Master',
-  },
-  {
-    name: 'RabbitMQ',
-    category: 'Backend & Architecture',
-    level: 'Proficient',
-    exp: '3+ Years',
-    desc: 'Event-driven asynchronous messaging, topic queues, retry policies, and resilient consumer workers.',
-    icon: Radio,
-    badge: 'Message Broker',
-  },
-  {
-    name: 'Ocelot API Gateway',
-    category: 'Backend & Architecture',
-    level: 'Advanced',
-    exp: '4+ Years',
-    desc: 'Reverse proxy routing, token aggregation, service discovery, request downstream re-routing and auth delegation.',
-    icon: Server,
-    badge: 'Gateway',
-  },
-  {
     name: 'Microservices',
     category: 'Backend & Architecture',
     level: 'Advanced',
-    exp: '5+ Years',
+    exp: '1+ Years',
     desc: 'Decoupled domain-driven microservice boundaries, service-to-service communication, and saga orchestrations.',
     icon: Layers,
     badge: 'Architecture',
   },
   {
-    name: 'Azure',
-    category: 'Cloud & DevOps',
+    name: 'IIS Configuration',
+    category: 'DevOps & Tools',
     level: 'Advanced',
-    exp: '4+ Years',
-    desc: 'App Services, Azure SQL, Blob Storage, Key Vault, Application Insights, and Azure Functions serverless.',
-    icon: Cloud,
-    badge: 'Cloud Platform',
-  },
-  {
-    name: 'Docker',
-    category: 'Cloud & DevOps',
-    level: 'Advanced',
-    exp: '4+ Years',
-    desc: 'Containerizing .NET and React microservices, multi-stage Dockerfiles, Docker Compose, and environment parity.',
-    icon: Box,
-    badge: 'Containers',
+    exp: 'Production Use',
+    desc: 'Windows Server deployment, application pools, bindings, SSL/TLS certificates, URL rewrite rules, and hosting tuning.',
+    icon: Terminal,
+    badge: 'Web Server',
   },
   {
     name: 'Git / GitHub',
-    category: 'Cloud & DevOps',
+    category: 'DevOps & Tools',
     level: 'Expert',
     exp: '7+ Years',
     desc: 'Branching strategies (GitFlow), pull request code reviews, GitHub Actions CI/CD pipelines, and releases.',
     icon: GitBranch,
     badge: 'Version Control',
+  },
+  {
+    name: 'AI-Assisted Development',
+    category: 'DevOps & Tools',
+    level: 'Advanced',
+    exp: 'Daily Workflow',
+    desc: 'Accelerating architecture, coding, refactoring, testing, and code reviews with Claude, Codex, Antigravity, and GitHub Copilot.',
+    icon: Sparkles,
+    badge: 'AI Tools',
   },
 ];
 
@@ -174,7 +144,7 @@ export default function Skills() {
     : SKILLS.filter((s) => s.category === activeCategory);
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-[#0A0D15]">
+    <section id="skills" className="py-24 relative overflow-hidden bg-[#F3F1EE] dark:bg-[#0A0D15] transition-colors duration-300">
       {/* Background Lighting */}
       <div className="absolute top-1/4 -right-20 w-96 h-96 bg-[#FF641E]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 -left-20 w-96 h-96 bg-[#F4511E]/10 rounded-full blur-3xl pointer-events-none" />
@@ -187,7 +157,7 @@ export default function Skills() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF8A50] text-xs font-semibold uppercase tracking-wider mb-3"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#C2410C] dark:text-[#FF8A50] text-xs font-semibold uppercase tracking-wider mb-3"
           >
             <span>Technical Capabilities</span>
           </motion.div>
@@ -197,7 +167,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+            className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4"
           >
             Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF641E] to-[#FFA270]">Tech Stack</span>
           </motion.h2>
@@ -207,34 +177,40 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-gray-300 max-w-2xl text-base md:text-lg"
+            className="text-slate-600 dark:text-gray-300 max-w-2xl text-base md:text-lg"
           >
             A comprehensive toolbox of enterprise technologies, modern web frameworks, and cloud systems mastered across 7+ years of building robust software.
           </motion.p>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-12">
+        <div
+          role="group"
+          aria-label="Filter skills by category"
+          className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-12"
+        >
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
+                type="button"
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`relative px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 ${
+                aria-pressed={isActive}
+                className={`relative isolate px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 ${
                   isActive
                     ? 'text-white shadow-md shadow-orange-500/20'
-                    : 'text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5'
+                    : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white bg-white/80 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeSkillCategory"
-                    className="absolute inset-0 bg-[#FF641E] rounded-full -z-10"
+                    className="absolute inset-0 bg-[#FF641E] rounded-full z-0"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
-                {cat}
+                <span className="relative z-10">{cat}</span>
               </button>
             );
           })}
@@ -257,39 +233,39 @@ export default function Skills() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
                   whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                  className="group relative p-6 rounded-3xl bg-gradient-to-b from-white/[0.05] to-white/[0.02] border border-white/10 hover:border-[#FF641E]/60 backdrop-blur-xl transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-[#FF641E]/15 flex flex-col justify-between"
+                  className="group relative p-6 rounded-3xl bg-white/95 dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.05] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/60 backdrop-blur-xl transition-all duration-300 shadow-md shadow-slate-900/5 dark:shadow-lg hover:shadow-xl hover:shadow-[#FF641E]/15 flex flex-col justify-between"
                 >
                   {/* Top Bar with Icon and Badge */}
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF641E] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF641E] group-hover:text-white transition-all duration-300">
+                      <div className="w-12 h-12 rounded-2xl bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF641E] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF641E] group-hover:text-white transition-all duration-300">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-white/5 text-orange-200 border border-white/10">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#FF641E]/10 dark:bg-white/5 text-[#C2410C] dark:text-orange-200 border border-[#FF641E]/20 dark:border-white/10">
                         {skill.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-white mb-1 group-hover:text-[#FFA270] transition-colors">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors">
                       {skill.name}
                     </h3>
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="text-xs font-semibold text-[#FF641E]">{skill.level}</span>
-                      <span className="text-xs text-gray-500">•</span>
-                      <span className="text-xs text-gray-400 font-mono">{skill.exp}</span>
+                      <span className="text-xs font-semibold text-[#D94A10] dark:text-[#FF8A50]">{skill.level}</span>
+                      <span className="text-xs text-slate-400 dark:text-gray-400" aria-hidden="true">•</span>
+                      <span className="text-xs text-slate-600 dark:text-gray-300 font-mono">{skill.exp}</span>
                     </div>
 
-                    <p className="text-xs text-gray-400 leading-relaxed mb-4">
+                    <p className="text-xs text-slate-600 dark:text-gray-300 leading-relaxed mb-4">
                       {skill.desc}
                     </p>
                   </div>
 
                   {/* Bottom category tag */}
-                  <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-gray-500">
+                  <div className="pt-3 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between">
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-slate-500 dark:text-gray-400">
                       {skill.category}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
                   </div>
                 </motion.div>
               );

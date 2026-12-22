@@ -12,12 +12,12 @@ const TIMELINE = [
     description: 'Leading architecture, development, and scalability of multi-tenant enterprise and government portal systems with .NET Core, Microservices, and React.',
     highlights: [
       'Architected and deployed high-traffic Government Portals (GUDC, MSIDC) handling critical citizen data and regulatory approvals.',
-      'Developed resilient RESTful APIs, Ocelot API Gateways, and background message processing queues using RabbitMQ.',
+      'Developed resilient RESTful APIs, modular backend services, and reliable third-party system integrations.',
       'Spearheaded performance tuning and query optimization on SQL Server and PostgreSQL, reducing peak latency by over 40%.',
       'Engineered internal ERP/CRM tools and corporate intranet (Rodic Hub) with Blazor and .NET microservices.',
       'Adopted AI-assisted development workflows to boost code review velocity, automated testing coverage, and documentation parity.',
     ],
-    skills: ['C#', '.NET 8', 'ASP.NET Core', 'React.js', 'Blazor', 'Microservices', 'PostgreSQL', 'SQL Server', 'Docker', 'AI Workflows'],
+    skills: ['C#', '.NET 8', 'React.js', 'Blazor', 'Microservices', 'PostgreSQL', 'SQL Server', 'AI Workflows'],
     current: true,
   },
   {
@@ -30,11 +30,11 @@ const TIMELINE = [
     highlights: [
       'Delivered secure Healthcare Applications ensuring patient records, appointment scheduling, and HIPAA-conscious data isolation.',
       'Constructed scalable Insurance Application modules for dynamic premium calculations, claim lifecycles, and policy generation.',
-      'Built monolithic and modular ASP.NET MVC and Web API backends backed by Entity Framework and SQL Server.',
+      'Built monolithic and modular .NET and Web API backends backed by Entity Framework and SQL Server.',
       'Designed responsive front-end user experiences using modern JavaScript, HTML5, CSS3, and component frameworks.',
       'Collaborated closely with cross-functional Agile sprint teams, driving continuous integration and automated deployment setups.',
     ],
-    skills: ['C#', 'ASP.NET MVC', 'Web API', 'SQL Server', 'Entity Framework', 'JavaScript', 'HTML5/CSS3', 'Git', 'Agile'],
+    skills: ['C#', 'Web API', 'SQL Server', 'Entity Framework', 'JavaScript', 'HTML5/CSS3', 'Git', 'Agile'],
     current: false,
   },
 ];
@@ -46,13 +46,12 @@ const EXPERTISE_AREAS = [
   'Enterprise ERP / CRM',
   'REST & Microservices API Design',
   'Database Optimization & Indexing',
-  'Cloud Containerization (Docker)',
   'AI-Assisted Development',
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#0A0D15]">
+    <section id="experience" className="py-24 relative overflow-hidden bg-[#F3F1EE] dark:bg-[#0A0D15] transition-colors duration-300">
       {/* Background Ambience */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#FF641E]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-0 w-80 h-80 bg-[#F4511E]/10 rounded-full blur-3xl pointer-events-none" />
@@ -65,7 +64,7 @@ export default function Experience() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF8A50] text-xs font-semibold uppercase tracking-wider mb-3"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#C2410C] dark:text-[#FF8A50] text-xs font-semibold uppercase tracking-wider mb-3"
           >
             <span>Career Milestones</span>
           </motion.div>
@@ -75,7 +74,7 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+            className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4"
           >
             Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF641E] to-[#FFA270]">Experience</span>
           </motion.h2>
@@ -85,7 +84,7 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-gray-300 max-w-2xl text-base md:text-lg"
+            className="text-slate-600 dark:text-gray-300 max-w-2xl text-base md:text-lg"
           >
             Over 7+ years of progressive software engineering journey driving scalable systems from conception to mission-critical deployments.
           </motion.p>
@@ -101,7 +100,7 @@ export default function Experience() {
           {EXPERTISE_AREAS.map((area) => (
             <div
               key={area}
-              className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-orange-200 border border-white/10 hover:border-[#FF641E]/40 hover:bg-white/[0.08] transition-colors"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/85 dark:bg-white/[0.04] text-[#C2410C] dark:text-orange-200 border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/40 hover:bg-white dark:hover:bg-white/[0.08] shadow-sm shadow-slate-900/5 dark:shadow-none transition-colors"
             >
               ✓ {area}
             </div>
@@ -125,7 +124,7 @@ export default function Experience() {
                 >
                   {/* Timeline Glowing Node */}
                   <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-6 z-20 flex items-center justify-center">
-                    <div className="w-9 h-9 rounded-full bg-[#0B0F19] border-2 border-[#FF641E] flex items-center justify-center shadow-lg shadow-[#FF641E]/50">
+                    <div className="w-9 h-9 rounded-full bg-[#F3F1EE] dark:bg-[#0B0F19] border-2 border-[#FF641E] flex items-center justify-center shadow-lg shadow-[#FF641E]/40 dark:shadow-[#FF641E]/50">
                       <div className="w-3.5 h-3.5 rounded-full bg-[#FF641E] animate-pulse" />
                     </div>
                   </div>
@@ -137,39 +136,39 @@ export default function Experience() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.6 }}
-                      className="p-8 rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#FF641E]/50 backdrop-blur-xl transition-all duration-300 shadow-xl group"
+                      className="p-8 rounded-3xl bg-white/95 dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.06] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/50 backdrop-blur-xl transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-xl group"
                     >
                       {/* Top Header Badge */}
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FF641E]/20 text-[#FF8A50] border border-[#FF641E]/30">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FF641E]/10 dark:bg-[#FF641E]/20 text-[#C2410C] dark:text-[#FF8A50] border border-[#FF641E]/30">
                           <Calendar className="w-3.5 h-3.5" />
                           {item.period}
                         </span>
                         {item.current && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                             Current Role
                           </span>
                         )}
                       </div>
 
                       {/* Role & Company */}
-                      <h3 className="text-2xl font-bold text-white group-hover:text-[#FFA270] transition-colors mb-1">
+                      <h3 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors mb-1">
                         {item.role}
                       </h3>
-                      <div className="flex items-center gap-2 text-sm text-gray-300 font-medium mb-4">
+                      <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-gray-300 font-medium mb-4">
                         <Building className="w-4 h-4 text-[#FF641E]" />
                         <span>{item.company}</span>
                       </div>
 
                       {/* Description */}
-                      <p className="text-sm text-gray-300 leading-relaxed mb-4">
+                      <p className="text-sm text-slate-600 dark:text-gray-300 leading-relaxed mb-4">
                         {item.description}
                       </p>
 
                       {/* Key Highlights */}
                       <div className="space-y-2 mb-6">
                         {item.highlights.map((h, i) => (
-                          <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
+                          <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-gray-300">
                             <CheckCircle2 className="w-4 h-4 text-[#FF641E] shrink-0 mt-0.5" />
                             <span>{h}</span>
                           </div>
@@ -177,11 +176,11 @@ export default function Experience() {
                       </div>
 
                       {/* Tech Chips */}
-                      <div className="pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
+                      <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-1.5">
                         {item.skills.map((s) => (
                           <span
                             key={s}
-                            className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-white/5 text-orange-200 border border-white/10"
+                            className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#FF641E]/10 dark:bg-white/5 text-[#C2410C] dark:text-orange-200 border border-[#FF641E]/20 dark:border-white/10"
                           >
                             {s}
                           </span>

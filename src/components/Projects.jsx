@@ -1,123 +1,187 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Layers, ArrowUpRight, Shield, Cpu, Database, CheckCircle, X, Sparkles } from 'lucide-react';
 
 const PROJECTS = [
   {
-    id: 'gudc-portal',
-    title: 'GUDC Portal',
-    client: 'Gujarat Urban Development Company',
-    category: 'Government & Urban Infra',
-    stack: ['React.js', '.NET Core', 'PostgreSQL', 'REST APIs', 'Docker'],
-    summary: 'High-availability public administration and citizen urban project tracking platform processing municipal tenders, workflows, and regulatory approvals.',
-    metrics: ['50K+ Monthly Active Users', '99.9% High Availability', '40% Faster Processing'],
-    description: 'Architected and built the flagship digital governance platform for Gujarat Urban Development Company (GUDC). Engineered resilient backend services using .NET Core with PostgreSQL for relational integrity, coupled with a responsive, intuitive React frontend for state officers and citizens.',
+    id: 'healthcare-solutions',
+    title: 'Healthcare Solutions',
+    client: 'MyTendio',
+    category: 'Healthcare',
+    stack: ['C#', '.NET MVC', 'REST APIs', 'SQL Server', 'RDLC Reports'],
+    summary: 'Caregiver and senior-care portal used primarily by Caring Senior Service for staff logins, caregiver applications, and care coordination.',
+    metrics: ['United States', 'Maintenance & Enhancements', 'Caring Senior Service'],
+    description: 'Maintained and enhanced MyTendio, a caregiver and senior-care portal used primarily by Caring Senior Service for staff logins, caregiver applications, and care coordination.',
     keyFeatures: [
-      'Role-based multi-tier approval workflow engine with cryptographic audit trails',
-      'High-throughput PostgreSQL schema with partitioned document storage',
-      'Real-time municipal tender and infrastructure milestone dashboards',
-      'Automated email and SMS notification pipeline via asynchronous background jobs',
+      'Ongoing portal maintenance and feature enhancements',
+      'Staff login, caregiver application, and care coordination workflows',
+      'REST API integrations and SQL Server data management',
+      'Operational reporting built with RDLC Reports',
     ],
     accentColor: '#FF641E',
     bannerGradient: 'from-orange-600/40 via-amber-900/30 to-[#0B0F19]',
   },
   {
-    id: 'msidc-portal',
-    title: 'MSIDC Portal',
-    client: 'Maharashtra State Infrastructure & Mining',
-    category: 'Enterprise Infrastructure',
-    stack: ['ASP.NET Core', 'SQL Server', 'Entity Framework Core', 'Bootstrap', 'IIS'],
-    summary: 'Comprehensive enterprise asset tracking, mining permit regulation, and vendor accounting ecosystem for state-wide infrastructure monitoring.',
-    metrics: ['State-wide Deployment', '10,000+ Industrial Assets', 'Zero Downtime Migrations'],
-    description: 'Designed and deployed the central enterprise resource portal for MSIDC. Handled complex business logic for mining royalty calculations, contractor invoicing, permit renewals, and strict regulatory compliance verification.',
+    id: 'insurance-solutions',
+    title: 'Insurance Solutions',
+    client: 'ABC Insurance Trust',
+    category: 'Insurance',
+    stack: ['C#', 'DotNetNuke', 'VB.NET', '.NET 8 Core MVC'],
+    summary: 'ERISA employee-benefits trust founded in 1957 for Associated Builders and Contractors (ABC) members, delivering construction-focused group insurance and compliance services.',
+    metrics: ['United States', 'Bug Fixing & Full Migration', 'ERISA Benefits Trust'],
+    description: 'Maintained and migrated the platform for ABC Insurance Trust — an ERISA employee-benefits trust founded in 1957 for members of Associated Builders and Contractors (ABC) in the United States providing construction-focused group insurance and compliance services — fixing existing bugs and migrating the full project to .NET 8 Core MVC.',
     keyFeatures: [
-      'Advanced stored procedures and query execution plan tuning on SQL Server',
-      'Custom workflow states for government inspection audits and automated certificate generation',
-      'Exportable reporting engine for Excel/PDF executive summaries',
-      'Integration with government treasury payment gateways',
+      'Full project migration from legacy DotNetNuke / VB.NET to .NET 8 Core MVC',
+      'Troubleshooting and fixing existing production bugs',
+      'Construction-focused group insurance and compliance workflows',
+      'Member portal support for Associated Builders and Contractors (ABC)',
     ],
     accentColor: '#F4511E',
     bannerGradient: 'from-red-600/40 via-orange-950/30 to-[#0B0F19]',
   },
   {
-    id: 'rodic-hub',
-    title: 'Rodic Hub',
-    client: 'Rodic Consultants',
-    category: 'Corporate Intranet & Operations',
-    stack: ['Blazor', '.NET Core', 'Microservices', 'SQL Server', 'Azure AD'],
-    summary: 'Enterprise corporate operations platform unifying project management, employee KPIs, and resource allocation across national engineering hubs.',
-    metrics: ['2,500+ Engineers Connected', 'Real-Time Telemetry', '45% Overhead Reduction'],
-    description: 'Built a full-stack Blazor WebAssembly intranet for Rodic Consultants. Unified multi-region project tracking, billing approval pipelines, timesheet management, and Single Sign-On (SSO) with Azure Active Directory.',
+    id: 'government-websites',
+    title: 'Government Websites',
+    client: 'GUDC & MSIDC',
+    category: 'Government',
+    stack: ['C#', '.NET Core MVC', 'PostgreSQL', 'jQuery', 'JavaScript'],
+    summary: 'Public-sector portals for Gujarat Urban Development Company Ltd. (GUDC) and Maharashtra State Infrastructure Development Corporation (MSIDC).',
+    metrics: ['Gujarat & Maharashtra, India', 'Urban & Infrastructure Portals', 'Public-sector Systems'],
+    description: 'Delivered public-sector portals for Gujarat Urban Development Company Ltd. (GUDC) — facilitating urban development through policy formulation, institutional capacity building, funding, and project implementation — and Maharashtra State Infrastructure Development Corporation (MSIDC), a Government of Maharashtra undertaking developing physical infrastructure sustainably (environmentally, economically, and socially) across the state, country, and globe.',
     keyFeatures: [
-      'Blazor C# interactive client UI with real-time SignalR notifications',
-      'Microservice-oriented backend split across HR, Finance, and Project tracking modules',
-      'Role-based security integrated directly with Azure AD and JWT validation',
-      'Interactive executive dashboards for milestone tracking and budget forecast',
+      'GUDC portals supporting policy formulation, capacity building, funding, and project implementation',
+      'MSIDC platforms supporting sustainable physical infrastructure across environmental, economic, and social pillars',
+      'Web applications built with C#, .NET Core MVC, jQuery, and JavaScript',
+      'PostgreSQL database design and management for public-sector workflows',
     ],
     accentColor: '#FF8A50',
     bannerGradient: 'from-amber-600/40 via-orange-900/30 to-[#0B0F19]',
   },
   {
-    id: 'company-organizer',
-    title: 'Company Organizer 2.0',
-    client: 'Internal Enterprise Product',
-    category: 'Resource Planning & ERP',
-    stack: ['React.js', '.NET Core', 'REST APIs', 'RabbitMQ', 'PostgreSQL'],
-    summary: 'Next-generation internal ERP system streamlining departmental logistics, timesheet auditing, inventory workflows, and cross-team task delegation.',
-    metrics: ['3x Productivity Boost', 'Event-Driven Sync', 'Sub-100ms API Latency'],
-    description: 'A ground-up rebuild of legacy enterprise resource planning tools into a modern decoupled architecture. Features event-driven messaging with RabbitMQ to maintain eventual consistency between distributed logistics and human resource services.',
+    id: 'erp',
+    title: 'Sanchay ERP',
+    client: 'Sanchay Tech',
+    category: 'ERP',
+    stack: ['C#', '.NET MVC', 'jQuery', 'JavaScript'],
+    summary: 'Modular ERP platform (also known as Sanchay Suite) for small, midsize, and enterprise businesses across manufacturing, retail, education, and services.',
+    metrics: ['Sanchay Suite', 'Manufacturing, Retail & Education', 'Modular ERP'],
+    description: 'Worked on Sanchay ERP (also referred to as Sanchay Suite), a modular enterprise resource planning platform by Sanchay Tech for small, midsize, and enterprise businesses — most notably in manufacturing, retail, education, and services.',
     keyFeatures: [
-      'Modular micro-frontend architecture using React, Vite, and Tailwind CSS',
-      'Decoupled event-driven background processing with RabbitMQ message broker',
-      'Comprehensive audit logging and real-time activity feeds',
-      'Custom reporting query builder with instant CSV/PDF export',
+      'Modular ERP workflows for manufacturing, retail, education, and services',
+      'Designed for small, midsize, and enterprise business operations',
+      'Server-side application modules built with C# and .NET MVC',
+      'Interactive UI enhancements using jQuery and JavaScript',
     ],
     accentColor: '#FF641E',
     bannerGradient: 'from-orange-500/40 via-rose-950/30 to-[#0B0F19]',
   },
   {
-    id: 'clickvalley-cms',
-    title: 'ClickValley CMS',
-    client: 'Digital Media & Publishing',
-    category: 'Content Management & SEO',
-    stack: ['Umbraco', '.NET', 'C#', 'SQL Server', 'Redis'],
-    summary: 'High-speed headless content management solution powering multi-tenant media publishing with instantaneous caching and automated SEO syndication.',
-    metrics: ['1M+ Monthly Pageviews', 'Core Web Vitals 95+', 'Instant Redis Caching'],
-    description: 'Engineered an enterprise Umbraco .NET content management ecosystem supporting rich editorial workflows, digital asset pipelines, multi-author editorial permissioning, and high-frequency cache invalidation with Redis.',
+    id: 'company-digital-platforms',
+    title: 'Rodic Hub',
+    client: 'Rodic Consultants',
+    category: 'Company Digital Platforms',
+    stack: ['C#', '.NET Core', 'Blazor', 'SQL Server'],
+    summary: 'Internal company digital platform covering user management, domestic & international travel allowance, design tracking, and rewards & recognition.',
+    metrics: ['Rodic Consultants', 'Internal Enterprise Platform', 'Multi-module System'],
+    description: 'Developed Rodic Hub, an internal company digital platform for Rodic Consultants built with C#, .NET Core, Blazor, and SQL Server, spanning key operational modules including user management, domestic and international travel allowance, design tracking, and rewards & recognition.',
     keyFeatures: [
-      'Custom Umbraco document types, property editors, and media pickers',
-      'Hybrid multi-tier caching with Redis and in-memory .NET MemoryCache',
-      'Structured schema markup for search engines and automated social sharing',
-      'Asset pipeline with automated WebP conversion and responsive resizing',
+      'User management and access-control workflows',
+      'Domestic and international travel allowance module',
+      'Design tracking across project operations',
+      'Rewards & recognition module for employee engagement',
     ],
     accentColor: '#FFA270',
     bannerGradient: 'from-orange-700/40 via-amber-950/30 to-[#0B0F19]',
   },
   {
-    id: 'finedge-microservices',
-    title: 'FinEdge Core Services',
-    client: 'FinTech Banking & Insurance',
-    category: 'High-Throughput Transactions',
-    stack: ['.NET 8', 'Ocelot Gateway', 'RabbitMQ', 'PostgreSQL', 'Docker'],
-    summary: 'Distributed microservices architecture powering multi-currency ledger reconciliation, claim validation, and secure payment settlement webhooks.',
-    metrics: ['10,000 TPS Benchmark', 'Zero Data Loss', 'Full Audit Compliance'],
-    description: 'Designed a high-throughput transaction routing backbone utilizing Ocelot API Gateway as the front facade, delegating requests across containerized .NET 8 microservices with RabbitMQ guaranteed delivery.',
+    id: 'company-organizer-2',
+    title: 'Company Organizer 2.0',
+    client: 'Enterprise Platform',
+    category: 'Modernization',
+    stack: ['C#', '.NET 10', 'React.js', 'Microservices', 'RabbitMQ', 'Ocelot API Gateway', 'Dapper', 'Claude AI'],
+    summary: 'Full modernization of Company Organizer — migrating from legacy .NET MVC 4 to latest C# & .NET 10 with a clean multi-layer architecture over the existing database.',
+    metrics: ['.NET MVC 4 → .NET 10', 'Clean Multi-layer Architecture', 'Existing DB Preserved'],
+    description: 'Modernized Company Organizer by migrating the entire application from legacy .NET MVC 4 to the latest C# and .NET 10 with a clean multi-layer architecture while keeping the existing database intact. Built using microservices, RabbitMQ, Ocelot API Gateway, Dapper, and React.js, accelerated through Claude AI-assisted development.',
     keyFeatures: [
-      'Ocelot API Gateway handling SSL termination, rate limiting, and route rewriting',
-      'Idempotent payment webhook consumers with exponential retry queues',
-      'Strict database transaction isolation and distributed locking with Redis',
-      'Centralized telemetry and distributed tracing via OpenTelemetry',
+      'Complete migration from legacy .NET MVC 4 to C# & .NET 10',
+      'Clean multi-layer architecture preserving the existing database',
+      'Microservices architecture with RabbitMQ and Ocelot API Gateway',
+      'Fast data access with Dapper and modern React.js UI',
+      'Accelerated delivery using Claude AI-assisted development',
     ],
     accentColor: '#FF641E',
-    bannerGradient: 'from-amber-500/40 via-orange-950/30 to-[#0B0F19]',
+    bannerGradient: 'from-orange-600/40 via-indigo-950/30 to-[#0B0F19]',
   },
 ];
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const modalRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const lastFocusedRef = useRef(null);
+
+  const openModal = (project, triggerEl) => {
+    lastFocusedRef.current = triggerEl || document.activeElement;
+    setSelectedProject(project);
+  };
+
+  const closeModal = () => {
+    setSelectedProject(null);
+  };
+
+  useEffect(() => {
+    if (!selectedProject) {
+      if (lastFocusedRef.current && typeof lastFocusedRef.current.focus === 'function') {
+        lastFocusedRef.current.focus();
+        lastFocusedRef.current = null;
+      }
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Move focus into dialog
+    const rafId = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSelectedProject(null);
+        return;
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusable = modalRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedProject]);
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-[#0B0F19]">
+    <section id="projects" className="py-24 relative overflow-hidden bg-[#FAF9F7] dark:bg-[#0B0F19] transition-colors duration-300">
       {/* Background Lighting */}
       <div className="absolute top-1/3 left-10 w-96 h-96 bg-[#FF641E]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#F4511E]/10 rounded-full blur-3xl pointer-events-none" />
@@ -130,9 +194,9 @@ export default function Projects() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF8A50] text-xs font-semibold uppercase tracking-wider mb-3"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#C2410C] dark:text-[#FF8A50] text-xs font-semibold uppercase tracking-wider mb-3"
           >
-            <span>Portfolio Highlights</span>
+            <span>Featured Projects</span>
           </motion.div>
 
           <motion.h2
@@ -140,9 +204,9 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+            className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4"
           >
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF641E] to-[#FFA270]">Projects</span>
+            Digital work with <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF641E] to-[#FFA270]">real-world impact</span>
           </motion.h2>
 
           <motion.p
@@ -150,14 +214,14 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-gray-300 max-w-2xl text-base md:text-lg"
+            className="text-slate-600 dark:text-gray-300 max-w-2xl text-base md:text-lg"
           >
-            A curated showcase of real-world enterprise platforms, government digital portals, and scalable cloud architectures built from the ground up.
+            Selected work spanning healthcare, insurance, enterprise software and public-sector websites across the United States, India and Sweden.
           </motion.p>
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {PROJECTS.map((project, idx) => (
             <motion.div
               key={project.id}
@@ -166,13 +230,13 @@ export default function Projects() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               whileHover={{ y: -8 }}
-              className="group rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#FF641E]/50 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-[#FF641E]/20"
+              className="group rounded-3xl bg-white dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.06] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/50 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-xl hover:shadow-2xl hover:shadow-[#FF641E]/15 dark:hover:shadow-[#FF641E]/20"
             >
               <div>
-                {/* Visual Header / Mockup Banner */}
-                <div className={`relative h-48 bg-gradient-to-br ${project.bannerGradient} p-6 flex flex-col justify-between overflow-hidden border-b border-white/10`}>
+                {/* Visual Header / Mockup Banner (intentionally dark in both themes for crisp contrast) */}
+                <div className={`relative h-48 bg-slate-900 bg-gradient-to-br ${project.bannerGradient} p-6 flex flex-col justify-between overflow-hidden border-b border-slate-200/50 dark:border-white/10`}>
                   {/* Subtle code pattern backdrop */}
-                  <div className="absolute inset-0 opacity-15 font-mono text-[10px] leading-3 text-orange-200 pointer-events-none p-3 overflow-hidden select-none">
+                  <div aria-hidden="true" className="absolute inset-0 opacity-15 font-mono text-[10px] leading-3 text-orange-200 pointer-events-none p-3 overflow-hidden select-none">
                     {'// Architecture: ' + project.stack.join(' -> ')}
                     <br />
                     {'[ApiController] [Route("api/v1/' + project.id + '")]'}
@@ -204,7 +268,7 @@ export default function Projects() {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium bg-white/5 text-gray-300 border border-white/10"
+                        className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10"
                       >
                         {tech}
                       </span>
@@ -212,14 +276,14 @@ export default function Projects() {
                   </div>
 
                   {/* Summary */}
-                  <p className="text-sm text-gray-300 leading-relaxed mb-6">
+                  <p className="text-sm text-slate-600 dark:text-gray-300 leading-relaxed mb-6">
                     {project.summary}
                   </p>
 
                   {/* Key metric highlights */}
-                  <div className="space-y-1.5 mb-6 pt-4 border-t border-white/5">
+                  <div className="space-y-1.5 mb-6 pt-4 border-t border-slate-200/80 dark:border-white/5">
                     {project.metrics.slice(0, 2).map((metric) => (
-                      <div key={metric} className="flex items-center gap-2 text-xs text-gray-400">
+                      <div key={metric} className="flex items-center gap-2 text-xs text-slate-600 dark:text-gray-400">
                         <CheckCircle className="w-3.5 h-3.5 text-[#FF641E] shrink-0" />
                         <span>{metric}</span>
                       </div>
@@ -231,11 +295,12 @@ export default function Projects() {
               {/* View Project Button */}
               <div className="p-6 pt-0">
                 <button
-                  onClick={() => setSelectedProject(project)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-white/10 hover:bg-[#FF641E] border border-white/15 hover:border-[#FF641E] transition-all duration-200 group-hover:shadow-lg group-hover:shadow-[#FF641E]/30"
+                  type="button"
+                  onClick={(e) => openModal(project, e.currentTarget)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 dark:bg-white/10 hover:bg-[#FF641E] hover:text-white border border-slate-200 dark:border-white/15 hover:border-[#FF641E] transition-all duration-200 group-hover:shadow-lg group-hover:shadow-[#FF641E]/25"
                 >
                   <span>View Project Details</span>
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </motion.div>
@@ -253,54 +318,62 @@ export default function Projects() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
+              onClick={closeModal}
+              aria-hidden="true"
               className="absolute inset-0 bg-black/80 backdrop-blur-md"
             />
 
             {/* Modal Dialog */}
             <motion.div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              aria-describedby="project-modal-description"
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.3 }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0F1422] border border-white/15 shadow-2xl p-6 sm:p-8 z-10 text-left"
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0F1422] border border-slate-200 dark:border-white/15 shadow-2xl p-6 sm:p-8 z-10 text-left"
             >
               {/* Close Button */}
               <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white transition-colors"
-                aria-label="Close Modal"
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeModal}
+                className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                aria-label="Close project details dialog"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
 
               {/* Category & Client */}
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FF641E]/20 text-[#FF8A50] border border-[#FF641E]/30">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FF641E]/15 dark:bg-[#FF641E]/20 text-[#C2410C] dark:text-[#FF8A50] border border-[#FF641E]/30">
                   {selectedProject.category}
                 </span>
-                <span className="text-xs text-gray-400">• {selectedProject.client}</span>
+                <span className="text-xs text-slate-500 dark:text-gray-400">• {selectedProject.client}</span>
               </div>
 
               {/* Title */}
-              <h3 className="text-3xl font-extrabold text-white mb-4">
+              <h3 id="project-modal-title" className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 pr-10">
                 {selectedProject.title}
               </h3>
 
               {/* Description */}
-              <p className="text-gray-300 text-base leading-relaxed mb-6">
+              <p id="project-modal-description" className="text-slate-600 dark:text-gray-300 text-base leading-relaxed mb-6">
                 {selectedProject.description}
               </p>
 
               {/* Key Features */}
               <div className="mb-6">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-orange-200 mb-3 flex items-center gap-2">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-200 mb-3 flex items-center gap-2">
                   <Cpu className="w-4 h-4 text-[#FF641E]" />
                   Architectural & Engineering Highlights
                 </h4>
                 <div className="space-y-2.5">
                   {selectedProject.keyFeatures.map((feat, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-sm text-gray-300">
+                    <div key={i} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-[#FF641E] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
@@ -310,7 +383,7 @@ export default function Projects() {
 
               {/* Tech Stack Pills */}
               <div className="mb-8">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-orange-200 mb-3 flex items-center gap-2">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-200 mb-3 flex items-center gap-2">
                   <Layers className="w-4 h-4 text-[#FF641E]" />
                   Technology Stack
                 </h4>
@@ -318,7 +391,7 @@ export default function Projects() {
                   {selectedProject.stack.map((stk) => (
                     <span
                       key={stk}
-                      className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-white/5 text-gray-200 border border-white/10"
+                      className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-200 border border-slate-200 dark:border-white/10"
                     >
                       {stk}
                     </span>
@@ -327,10 +400,10 @@ export default function Projects() {
               </div>
 
               {/* Modal Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-2">
                   {selectedProject.metrics.map((m, i) => (
-                    <span key={i} className="text-xs font-semibold text-gray-400 bg-white/5 px-2.5 py-1 rounded-md">
+                    <span key={i} className="text-xs font-semibold text-slate-600 dark:text-gray-400 bg-slate-100 dark:bg-white/5 px-2.5 py-1 rounded-md">
                       {m}
                     </span>
                   ))}
@@ -338,7 +411,7 @@ export default function Projects() {
 
                 <a
                   href="#contact"
-                  onClick={() => setSelectedProject(null)}
+                  onClick={closeModal}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#FF641E] to-[#F4511E] shadow-md shadow-orange-500/30 hover:scale-105 transition-all"
                 >
                   <span>Discuss Similar Project</span>
