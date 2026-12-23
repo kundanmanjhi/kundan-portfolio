@@ -11,8 +11,12 @@ import {
   Server, 
   GitBranch, 
   Sparkles,
-  Zap
+  Zap,
+  LayoutGrid,
+  Network
 } from 'lucide-react';
+import TiltCard from './TiltCard';
+import TechConstellation from './TechConstellation';
 
 const CATEGORIES = ['All', 'Backend & Architecture', 'Frontend', 'Database & ORM', 'DevOps & Tools'];
 
@@ -138,6 +142,7 @@ const SKILLS = [
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [viewMode, setViewMode] = useState('grid');
 
   const filteredSkills = activeCategory === 'All'
     ? SKILLS
@@ -183,95 +188,141 @@ export default function Skills() {
           </motion.p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div
-          role="group"
-          aria-label="Filter skills by category"
-          className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-12"
-        >
-          {CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat;
-            return (
-              <button
-                type="button"
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                aria-pressed={isActive}
-                className={`relative isolate px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 ${
-                  isActive
-                    ? 'text-white shadow-md shadow-orange-500/20'
-                    : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white bg-white/80 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeSkillCategory"
-                    className="absolute inset-0 bg-[#FF641E] rounded-full z-0"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{cat}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Animated Skill Cards Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
-        >
-          <AnimatePresence>
-            {filteredSkills.map((skill) => {
-              const Icon = skill.icon;
+        {/* Category Filter Tabs + View Switcher */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <div
+            role="group"
+            aria-label="Filter skills by category"
+            className="flex flex-wrap items-center justify-center gap-2 md:gap-3"
+          >
+            {CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat;
               return (
-                <motion.div
-                  layout
-                  key={skill.name}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                  className="group relative p-6 rounded-3xl bg-white/95 dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.05] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/60 backdrop-blur-xl transition-all duration-300 shadow-md shadow-slate-900/5 dark:shadow-lg hover:shadow-xl hover:shadow-[#FF641E]/15 flex flex-col justify-between"
+                <button
+                  type="button"
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  aria-pressed={isActive}
+                  className={`relative isolate px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 ${
+                    isActive
+                      ? 'text-white shadow-md shadow-orange-500/20'
+                      : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white bg-white/80 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-200 dark:border-white/5'
+                  }`}
                 >
-                  {/* Top Bar with Icon and Badge */}
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF641E] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF641E] group-hover:text-white transition-all duration-300">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#FF641E]/10 dark:bg-white/5 text-[#C2410C] dark:text-orange-200 border border-[#FF641E]/20 dark:border-white/10">
-                        {skill.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors">
-                      {skill.name}
-                    </h3>
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="text-xs font-semibold text-[#D94A10] dark:text-[#FF8A50]">{skill.level}</span>
-                      <span className="text-xs text-slate-400 dark:text-gray-400" aria-hidden="true">•</span>
-                      <span className="text-xs text-slate-600 dark:text-gray-300 font-mono">{skill.exp}</span>
-                    </div>
-
-                    <p className="text-xs text-slate-600 dark:text-gray-300 leading-relaxed mb-4">
-                      {skill.desc}
-                    </p>
-                  </div>
-
-                  {/* Bottom category tag */}
-                  <div className="pt-3 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-slate-500 dark:text-gray-400">
-                      {skill.category}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
-                  </div>
-                </motion.div>
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeSkillCategory"
+                      className="absolute inset-0 bg-[#FF641E] rounded-full z-0"
+                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Skills view mode"
+            className="inline-flex items-center p-1 rounded-full bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('grid')}
+              aria-pressed={viewMode === 'grid'}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                viewMode === 'grid'
+                  ? 'bg-[#FF641E] text-white shadow-sm'
+                  : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('constellation')}
+              aria-pressed={viewMode === 'constellation'}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                viewMode === 'constellation'
+                  ? 'bg-[#FF641E] text-white shadow-sm'
+                  : 'text-slate-600 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Network className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Graph</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Animated Skill Cards Grid OR Interactive 2D Constellation Graph */}
+        <AnimatePresence mode="wait">
+          {viewMode === 'constellation' ? (
+            <TechConstellation key="constellation" skills={filteredSkills} />
+          ) : (
+            <motion.div
+              key="grid"
+              layout
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+            >
+              <AnimatePresence>
+                {filteredSkills.map((skill) => {
+                  const Icon = skill.icon;
+                  return (
+                    <TiltCard
+                      layout
+                      key={skill.name}
+                      maxTilt={7}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.3 }}
+                      className="group relative p-6 rounded-3xl bg-white/95 dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.05] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/60 backdrop-blur-xl transition-colors duration-300 shadow-md shadow-slate-900/5 dark:shadow-lg hover:shadow-xl hover:shadow-[#FF641E]/15 flex flex-col justify-between overflow-hidden"
+                    >
+                      {/* Top Bar with Icon and Badge */}
+                      <div className="relative z-10">
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="w-12 h-12 rounded-2xl bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF641E] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF641E] group-hover:text-white transition-all duration-300">
+                            <Icon className="w-6 h-6" />
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#FF641E]/10 dark:bg-white/5 text-[#C2410C] dark:text-orange-200 border border-[#FF641E]/20 dark:border-white/10">
+                            {skill.badge}
+                          </span>
+                        </div>
+
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors">
+                          {skill.name}
+                        </h3>
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="text-xs font-semibold text-[#D94A10] dark:text-[#FF8A50]">{skill.level}</span>
+                          <span className="text-xs text-slate-400 dark:text-gray-400" aria-hidden="true">•</span>
+                          <span className="text-xs text-slate-600 dark:text-gray-300 font-mono">{skill.exp}</span>
+                        </div>
+
+                        <p className="text-xs text-slate-600 dark:text-gray-300 leading-relaxed mb-4">
+                          {skill.desc}
+                        </p>
+                      </div>
+
+                      {/* Bottom category tag */}
+                      <div className="relative z-10 pt-3 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between">
+                        <span className="text-[10px] uppercase font-mono tracking-wider text-slate-500 dark:text-gray-400">
+                          {skill.category}
+                        </span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" aria-hidden="true" />
+                      </div>
+                    </TiltCard>
+                  );
+                })}
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
       </div>
     </section>

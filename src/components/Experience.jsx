@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, CheckCircle2, Building, Sparkles, Code, Cpu } from 'lucide-react';
 
 const TIMELINE = [
@@ -50,6 +50,17 @@ const EXPERTISE_AREAS = [
 ];
 
 export default function Experience() {
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   return (
     <section id="experience" className="py-24 relative overflow-hidden bg-[#F3F1EE] dark:bg-[#0A0D15] transition-colors duration-300">
       {/* Background Ambience */}
@@ -108,9 +119,18 @@ export default function Experience() {
         </motion.div>
 
         {/* Vertical Timeline */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Center Line */}
-          <div className="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#FF641E] via-[#FF641E]/40 to-transparent md:-translate-x-1/2" />
+        <div ref={timelineRef} className="relative max-w-4xl mx-auto">
+          {/* Subtle Base Rail */}
+          <div
+            aria-hidden="true"
+            className="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-slate-300/60 dark:bg-white/10 md:-translate-x-1/2"
+          />
+          {/* Scroll-linked Glowing Progress Beam */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
+            className="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#FF641E] via-[#FF8A50] to-[#FFA270] md:-translate-x-1/2 shadow-[0_0_12px_rgba(255,100,30,0.65)]"
+          />
 
           <div className="space-y-12">
             {TIMELINE.map((item, idx) => {

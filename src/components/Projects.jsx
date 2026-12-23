@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Layers, ArrowUpRight, Shield, Cpu, Database, CheckCircle, X, Sparkles } from 'lucide-react';
+import TiltCard from './TiltCard';
+import ProjectDiagram from './ProjectDiagram';
 
 const PROJECTS = [
   {
@@ -223,32 +225,29 @@ export default function Projects() {
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {PROJECTS.map((project, idx) => (
-            <motion.div
+            <TiltCard
               key={project.id}
+              maxTilt={4.5}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="group rounded-3xl bg-white dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.06] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/50 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-xl hover:shadow-2xl hover:shadow-[#FF641E]/15 dark:hover:shadow-[#FF641E]/20"
+              className="group rounded-3xl bg-white dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.06] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/50 backdrop-blur-xl overflow-hidden flex flex-col justify-between transition-colors duration-300 shadow-lg shadow-slate-900/5 dark:shadow-xl hover:shadow-2xl hover:shadow-[#FF641E]/15 dark:hover:shadow-[#FF641E]/20"
             >
-              <div>
-                {/* Visual Header / Mockup Banner (intentionally dark in both themes for crisp contrast) */}
-                <div className={`relative h-48 bg-slate-900 bg-gradient-to-br ${project.bannerGradient} p-6 flex flex-col justify-between overflow-hidden border-b border-slate-200/50 dark:border-white/10`}>
-                  {/* Subtle code pattern backdrop */}
-                  <div aria-hidden="true" className="absolute inset-0 opacity-15 font-mono text-[10px] leading-3 text-orange-200 pointer-events-none p-3 overflow-hidden select-none">
-                    {'// Architecture: ' + project.stack.join(' -> ')}
-                    <br />
-                    {'[ApiController] [Route("api/v1/' + project.id + '")]'}
-                    <br />
-                    {'public async Task<IActionResult> ProcessRequest() { ... }'}
-                  </div>
+              <div className="relative z-10">
+                {/* Visual Header / Animated Architecture Banner (intentionally dark in both themes for crisp contrast) */}
+                <div className={`relative h-56 bg-slate-900 bg-gradient-to-br ${project.bannerGradient} p-6 flex flex-col justify-between overflow-hidden border-b border-slate-200/50 dark:border-white/10`}>
+                  {/* Animated SVG architecture flow backdrop */}
+                  <ProjectDiagram projectId={project.id} />
 
                   {/* Top Category Badge */}
                   <div className="flex items-center justify-between relative z-10">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-black/50 backdrop-blur-md text-orange-300 border border-white/10">
+                    <motion.span
+                      layoutId={`project-category-${project.id}`}
+                      className="px-3 py-1 rounded-full text-xs font-semibold bg-black/50 backdrop-blur-md text-orange-300 border border-white/10"
+                    >
                       {project.category}
-                    </span>
+                    </motion.span>
                     <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-[#FF641E] group-hover:scale-110 transition-all duration-300">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
@@ -257,7 +256,12 @@ export default function Projects() {
                   {/* Project Brand Banner */}
                   <div className="relative z-10">
                     <div className="text-xs font-medium text-gray-300 mb-0.5">{project.client}</div>
-                    <div className="text-2xl font-black text-white tracking-tight">{project.title}</div>
+                    <motion.div
+                      layoutId={`project-title-${project.id}`}
+                      className="text-2xl font-black text-white tracking-tight"
+                    >
+                      {project.title}
+                    </motion.div>
                   </div>
                 </div>
 
@@ -293,7 +297,7 @@ export default function Projects() {
               </div>
 
               {/* View Project Button */}
-              <div className="p-6 pt-0">
+              <div className="relative z-10 p-6 pt-0">
                 <button
                   type="button"
                   onClick={(e) => openModal(project, e.currentTarget)}
@@ -303,7 +307,7 @@ export default function Projects() {
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-            </motion.div>
+            </TiltCard>
           ))}
         </div>
 
@@ -349,16 +353,23 @@ export default function Projects() {
 
               {/* Category & Client */}
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FF641E]/15 dark:bg-[#FF641E]/20 text-[#C2410C] dark:text-[#FF8A50] border border-[#FF641E]/30">
+                <motion.span
+                  layoutId={`project-category-${selectedProject.id}`}
+                  className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FF641E]/15 dark:bg-[#FF641E]/20 text-[#C2410C] dark:text-[#FF8A50] border border-[#FF641E]/30"
+                >
                   {selectedProject.category}
-                </span>
+                </motion.span>
                 <span className="text-xs text-slate-500 dark:text-gray-400">• {selectedProject.client}</span>
               </div>
 
               {/* Title */}
-              <h3 id="project-modal-title" className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 pr-10">
+              <motion.h3
+                layoutId={`project-title-${selectedProject.id}`}
+                id="project-modal-title"
+                className="text-3xl font-extrabold text-slate-900 dark:text-white mb-4 pr-10"
+              >
                 {selectedProject.title}
-              </h3>
+              </motion.h3>
 
               {/* Description */}
               <p id="project-modal-description" className="text-slate-600 dark:text-gray-300 text-base leading-relaxed mb-6">

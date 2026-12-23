@@ -1,6 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Briefcase, Code, Infinity as InfinityIcon, ShieldCheck, Zap, Database, Layers } from 'lucide-react';
+import TiltCard from './TiltCard';
+import CountUp from './CountUp';
+import TechCube3D from './TechCube3D';
 
 const STATS = [
   {
@@ -99,28 +102,36 @@ export default function About() {
           {STATS.map((stat, idx) => {
             const Icon = stat.icon;
             return (
-              <motion.div
+              <TiltCard
                 key={stat.label}
+                maxTilt={6}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="relative p-6 rounded-3xl bg-white/90 dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.07] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl group hover:border-[#FF641E]/50 transition-all duration-300 shadow-lg shadow-slate-900/5 dark:shadow-lg"
+                className="relative p-6 rounded-3xl bg-white/90 dark:bg-transparent dark:bg-gradient-to-b dark:from-white/[0.07] dark:to-white/[0.02] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl group hover:border-[#FF641E]/50 transition-colors duration-300 shadow-lg shadow-slate-900/5 dark:shadow-lg overflow-hidden"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF641E] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#FF641E] group-hover:text-white transition-all duration-300">
-                  <Icon className="w-6 h-6" />
+                <div className="relative z-10">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FF641E]/10 dark:bg-[#FF641E]/15 border border-[#FF641E]/30 text-[#FF641E] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-[#FF641E] group-hover:text-white transition-all duration-300">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white mb-1 group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors">
+                    {stat.value === '7+' ? (
+                      <CountUp target={7} suffix="+" />
+                    ) : stat.value === '20+' ? (
+                      <CountUp target={20} suffix="+" />
+                    ) : (
+                      stat.value
+                    )}
+                  </div>
+                  <div className="text-sm font-bold text-slate-800 dark:text-gray-200 mb-0.5">
+                    {stat.label}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-gray-400">
+                    {stat.sub}
+                  </div>
                 </div>
-                <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white mb-1 group-hover:text-[#FF641E] dark:group-hover:text-[#FFA270] transition-colors">
-                  {stat.value}
-                </div>
-                <div className="text-sm font-bold text-slate-800 dark:text-gray-200 mb-0.5">
-                  {stat.label}
-                </div>
-                <div className="text-xs text-slate-500 dark:text-gray-400">
-                  {stat.sub}
-                </div>
-              </motion.div>
+              </TiltCard>
             );
           })}
         </div>
@@ -137,6 +148,9 @@ export default function About() {
             className="lg:col-span-5 p-8 rounded-3xl bg-gradient-to-br from-white via-[#FFF7F2] to-white dark:from-[#16121D]/90 dark:via-[#100D16]/80 dark:to-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-xl shadow-slate-900/5 dark:shadow-2xl relative"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF641E]/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="mb-6 flex justify-center">
+              <TechCube3D />
+            </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               Transforming Complexity into Elegant Software
             </h3>
@@ -160,25 +174,27 @@ export default function About() {
             {HIGHLIGHTS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <motion.div
+                <TiltCard
                   key={item.title}
+                  maxTilt={5}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  whileHover={{ y: -4 }}
-                  className="p-6 rounded-2xl bg-white/80 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/40 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-none transition-all duration-300"
+                  className="p-6 rounded-2xl bg-white/80 dark:bg-white/[0.03] hover:bg-white dark:hover:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 hover:border-[#FF641E]/40 backdrop-blur-md shadow-sm shadow-slate-900/5 dark:shadow-none transition-colors duration-300 overflow-hidden"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#FF641E]/10 text-[#EA580C] dark:text-[#FF8A50] flex items-center justify-center mb-3">
-                    <Icon className="w-5 h-5" />
+                  <div className="relative z-10">
+                    <div className="w-10 h-10 rounded-xl bg-[#FF641E]/10 text-[#EA580C] dark:text-[#FF8A50] flex items-center justify-center mb-3">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h4 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs md:text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs md:text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </motion.div>
+                </TiltCard>
               );
             })}
           </div>

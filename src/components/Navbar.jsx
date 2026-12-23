@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Send, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 
@@ -17,6 +17,12 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isDark, toggleTheme } = useTheme();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Monitor scroll for sticky blurred background & active section
   useEffect(() => {
@@ -122,9 +128,20 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-amber-300 hover:text-[#FF641E] dark:hover:text-amber-200 hover:border-[#FF641E]/50 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm shadow-slate-900/5 dark:shadow-none"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-amber-300 hover:text-[#FF641E] dark:hover:text-amber-200 hover:border-[#FF641E]/50 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm shadow-slate-900/5 dark:shadow-none overflow-hidden"
           >
-            {isDark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isDark ? 'sun' : 'moon'}
+                initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                className="flex items-center justify-center"
+              >
+                {isDark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
 
           <a
@@ -144,9 +161,20 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="p-2.5 rounded-xl bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-amber-300 hover:text-[#FF641E] transition-colors"
+            className="p-2.5 rounded-xl bg-white/80 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-amber-300 hover:text-[#FF641E] transition-colors overflow-hidden"
           >
-            {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isDark ? 'sun-m' : 'moon-m'}
+                initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                className="flex items-center justify-center"
+              >
+                {isDark ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
 
           <button
@@ -208,6 +236,13 @@ export default function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
+
+      {/* Scroll-linked orange reading progress bar */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#FF641E] via-[#FF8A50] to-[#FFA270] pointer-events-none"
+      />
     </header>
   );
 }

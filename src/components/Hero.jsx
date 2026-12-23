@@ -4,6 +4,8 @@ import { Download, Mail, Phone, ArrowRight, Sparkles, Send } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, UpworkIcon } from './Icons';
 import confetti from 'canvas-confetti';
 import Avatar from './Avatar';
+import ParticleCanvas from './ParticleCanvas';
+import MagneticButton from './MagneticButton';
 
 export default function Hero({ onOpenContact }) {
   const heroRef = useRef(null);
@@ -42,14 +44,8 @@ export default function Hero({ onOpenContact }) {
         {/* Right ambient highlight */}
         <div className="absolute bottom-1/4 -right-40 w-96 h-96 bg-[#F4511E]/12 dark:bg-[#F4511E]/20 rounded-full blur-3xl" />
 
-        {/* Decorative Grid Lines */}
-        <div
-          className="absolute inset-0 opacity-[0.06] dark:opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(rgba(255, 100, 30, 0.5) 1px, transparent 1px)`,
-            backgroundSize: '36px 36px',
-          }}
-        />
+        {/* Interactive 2D Particle / Constellation Field */}
+        <ParticleCanvas />
       </div>
 
       {/* Main Container Content */}
@@ -129,22 +125,26 @@ export default function Hero({ onOpenContact }) {
               transition={{ delay: 0.7 }}
               className="flex flex-wrap items-center gap-4 mb-10"
             >
-              <a
-                href="#contact"
-                className="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-[#FF641E] to-[#F4511E] shadow-[0_10px_25px_-5px_rgba(255,100,30,0.5)] hover:shadow-[0_15px_35px_-5px_rgba(255,100,30,0.7)] hover:scale-105 active:scale-95 transition-all duration-200"
-              >
-                <span>Let's Connect</span>
-                <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
+              <MagneticButton>
+                <a
+                  href="#contact"
+                  className="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-[#FF641E] to-[#F4511E] shadow-[0_10px_25px_-5px_rgba(255,100,30,0.5)] hover:shadow-[0_15px_35px_-5px_rgba(255,100,30,0.7)] hover:scale-105 active:scale-95 transition-all duration-200"
+                >
+                  <span>Let's Connect</span>
+                  <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </MagneticButton>
 
-              <button
-                type="button"
-                onClick={handleDownloadCV}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-slate-800 dark:text-white bg-white/90 dark:bg-white/10 hover:bg-white dark:hover:bg-white/15 border border-slate-300/80 dark:border-white/20 backdrop-blur-md shadow-sm hover:scale-105 active:scale-95 transition-all duration-200"
-              >
-                <Download className="w-4 h-4 text-[#EA580C] dark:text-[#FF8A50]" />
-                <span>Download CV</span>
-              </button>
+              <MagneticButton>
+                <button
+                  type="button"
+                  onClick={handleDownloadCV}
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-slate-800 dark:text-white bg-white/90 dark:bg-white/10 hover:bg-white dark:hover:bg-white/15 border border-slate-300/80 dark:border-white/20 backdrop-blur-md shadow-sm hover:scale-105 active:scale-95 transition-all duration-200"
+                >
+                  <Download className="w-4 h-4 text-[#EA580C] dark:text-[#FF8A50]" />
+                  <span>Download CV</span>
+                </button>
+              </MagneticButton>
             </motion.div>
 
             {/* Social Icons */}
@@ -158,51 +158,61 @@ export default function Hero({ onOpenContact }) {
                 Connect:
               </span>
               
-              <a
-                href="https://www.linkedin.com/in/kundan-manjhi-239204103/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn Profile"
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
+              <MagneticButton strength={0.35}>
+                <a
+                  href="https://www.linkedin.com/in/kundan-manjhi-239204103/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn Profile"
+                  className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+              </MagneticButton>
 
-              <a
-                href="https://github.com/kundanmanjhi"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub Profile"
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
+              <MagneticButton strength={0.35}>
+                <a
+                  href="https://github.com/kundanmanjhi"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub Profile"
+                  className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+              </MagneticButton>
 
-              <a
-                href="https://www.upwork.com/freelancers/kundanm8?viewMode=1"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Upwork Profile"
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
-              >
-                <UpworkIcon className="w-4 h-4" />
-              </a>
+              <MagneticButton strength={0.35}>
+                <a
+                  href="https://www.upwork.com/freelancers/kundanm8?viewMode=1"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Upwork Profile"
+                  className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
+                >
+                  <UpworkIcon className="w-4 h-4" />
+                </a>
+              </MagneticButton>
 
-              <a
-                href="mailto:kundannirala7@gmail.com"
-                aria-label="Send Email"
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
+              <MagneticButton strength={0.35}>
+                <a
+                  href="mailto:kundannirala7@gmail.com"
+                  aria-label="Send Email"
+                  className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </MagneticButton>
 
-              <a
-                href="tel:+918295791904"
-                aria-label="Call Kundan"
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
-              >
-                <Phone className="w-4 h-4" />
-              </a>
+              <MagneticButton strength={0.35}>
+                <a
+                  href="tel:+918295791904"
+                  aria-label="Call Kundan"
+                  className="w-10 h-10 rounded-full flex items-center justify-center bg-white/90 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-gray-300 hover:text-white hover:bg-[#FF641E] hover:border-[#FF641E] shadow-sm shadow-slate-900/5 dark:shadow-none hover:scale-110 transition-all duration-200"
+                >
+                  <Phone className="w-4 h-4" />
+                </a>
+              </MagneticButton>
             </motion.div>
           </motion.div>
 
